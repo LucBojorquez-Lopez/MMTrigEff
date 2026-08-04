@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt
 from plot_fake_trigger_rate import read_muon_tree, mean_sem, setup_style
 
 COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
 
 ETA_LO_CUT, ETA_HI_CUT = 1.5, 2.5
 

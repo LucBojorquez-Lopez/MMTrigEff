@@ -69,7 +69,7 @@ import toy_efficiency_core as core
 import toy_mc as tm
 
 COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
 
 EXCLUDE_STORAGE = tm.human_to_storage(-6)
 

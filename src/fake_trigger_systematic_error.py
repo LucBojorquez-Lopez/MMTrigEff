@@ -37,7 +37,7 @@ ROOT.gROOT.SetBatch(True)
 import fake_trigger_rigorous_error as ftr
 
 COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
 
 N_SECTORS, N_LAYERS, N_VMM = 32, 8, 128
 DEFAULT_LUMIS = [20000.0, 50000.0, 75000.0]

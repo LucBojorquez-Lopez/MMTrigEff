@@ -109,7 +109,7 @@ ROOT.TH1.AddDirectory(False)
 
 COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
 CONDOR_DIR   = os.path.join(os.path.dirname(COATTO_DIR), "condor")
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
 
 DEFAULT_RUNS = [517009, 516999, 516749]
 

@@ -30,13 +30,16 @@ Usage:
   python3 dropoff_rigorous_error.py
 """
 
+import os
+
 import numpy as np
 
 import diag_vmm_reuse_variance as d
 import toy_mc as tm
 
-MUONS_PATH = "/eos/user/l/lbojorqu/mmtrigstudies/coatto/diag_vmm_reuse_516999.root"
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
+MUONS_PATH = os.path.join(EOS_DATA_DIR, "diag_vmm_reuse_516999.root")
 LUMIS = [20000, 50000, 75000]
 N_UNIVERSES = 150
 THRESHOLD = 4

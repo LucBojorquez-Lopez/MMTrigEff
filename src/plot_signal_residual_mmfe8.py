@@ -76,7 +76,7 @@ ROOT.gROOT.SetBatch(True)
 ROOT.TH1.AddDirectory(False)
 
 COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
 
 # ── Must match art_noise_vmm.py / art_signal_vmm_mmfe8_multirun.py ──────────────
 LUMI_LO     = 14000.0

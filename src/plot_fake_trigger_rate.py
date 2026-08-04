@@ -25,7 +25,7 @@ ROOT.gROOT.SetBatch(True)
 ROOT.EnableImplicitMT()
 
 COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
 
 DEFAULT_FILE = os.path.join(EOS_DATA_DIR, "fake_trigger_rate_516999.root")
 

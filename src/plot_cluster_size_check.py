@@ -51,7 +51,7 @@ ROOT.gROOT.SetBatch(True)
 import toy_efficiency_core as core
 
 COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
 DEFAULT_FILE = os.path.join(EOS_DATA_DIR, "cluster_size_check_509818.root")
 DEFAULT_GRIDS_PATH = os.path.join(COATTO_DIR, "real_grids_v2.npz")
 

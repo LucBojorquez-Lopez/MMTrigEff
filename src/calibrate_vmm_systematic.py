@@ -38,7 +38,7 @@ ROOT.TH1.AddDirectory(False)
 import toy_mc as tm
 
 COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
 
 HELD_OUT_RUNS = [509818, 509399, 516909, 516804, 516714]
 N_SECTORS, N_LAYERS, N_VMM = 32, 8, 128

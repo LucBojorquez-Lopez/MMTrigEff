@@ -9,7 +9,7 @@ THRESHOLD=$5
 
 source /cvmfs/atlas.cern.ch/repo/sw/tdaq/tdaq/tdaq-12-00-00/installed/setup.sh
 
-SCRIPT="/afs/cern.ch/user/l/lbojorqu/mmtrigstudies/MMTrigEff/src/fake_trigger_rate.py"
+SCRIPT="/eos/user/l/lbojorqu/mmtrigstudies/MMTrigEff/src/fake_trigger_rate.py"
 
 python3 "$SCRIPT" --worker --file "$XRD_URL" --out-root "$OUTFILE" \
     --grids-path "$GRIDS_PATH" \

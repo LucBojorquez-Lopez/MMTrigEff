@@ -41,17 +41,17 @@ for L in 20000 50000 75000; do
     python3 src/toy_efficiency_mmfe8_v2.py 516999 --merge --tag lumi${L}
 
     python3 src/toy_mc.py 516999 \
-        --toy-eff-path /eos/user/l/lbojorqu/mmtrigstudies/coatto/toy_efficiency_mmfe8_v2_516999_lumi${L}.root \
+        --toy-eff-path data/toy_efficiency_mmfe8_v2_516999_lumi${L}.root \
         --out-tag toylumi${L}_v2 --n-replicas 20
     condor_submit toy_mc_516999_toylumi${L}_v2.sub
     python3 src/toy_mc.py 516999 --merge --out-tag toylumi${L}_v2
 done
 
-python3 src/plot_toy_mc.py --file /eos/.../toy_mc_toylumi20000_v2.root --out-dir plots_toy_mc/toylumi20000_v2
+python3 src/plot_toy_mc.py --file data/toy_mc_toylumi20000_v2.root --out-dir plots_toy_mc/toylumi20000_v2
 python3 src/plot_toy_mc_dropoff.py \
-    --input 20000=/eos/.../toy_mc_toylumi20000_v2.root \
-    --input 50000=/eos/.../toy_mc_toylumi50000_v2.root \
-    --input 75000=/eos/.../toy_mc_toylumi75000_v2.root
+    --input 20000=data/toy_mc_toylumi20000_v2.root \
+    --input 50000=data/toy_mc_toylumi50000_v2.root \
+    --input 75000=data/toy_mc_toylumi75000_v2.root
 ```
 
 ## Fake-trigger rate

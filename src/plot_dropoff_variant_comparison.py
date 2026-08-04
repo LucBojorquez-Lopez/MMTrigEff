@@ -26,7 +26,7 @@ import plot_toy_mc as base
 from plot_toy_mc_dropoff import overall_trigger_eff, setup_style
 
 COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
 
 LUMIS = [20000, 50000, 75000]
 ETA_LO_CUT, ETA_HI_CUT = 1.5, 2.5

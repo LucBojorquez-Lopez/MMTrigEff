@@ -11,7 +11,7 @@ TOY_EFF=$7
 
 source /cvmfs/atlas.cern.ch/repo/sw/tdaq/tdaq/tdaq-12-00-00/installed/setup.sh
 
-SCRIPT="/afs/cern.ch/user/l/lbojorqu/mmtrigstudies/MMTrigEff/src/toy_mc.py"
+SCRIPT="/eos/user/l/lbojorqu/mmtrigstudies/MMTrigEff/src/toy_mc.py"
 
 TOY_EFF_FLAG=""
 if [ -n "$TOY_EFF" ] && [ "$TOY_EFF" != "NONE" ]; then

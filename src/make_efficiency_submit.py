@@ -45,8 +45,9 @@ import subprocess
 import sys
 import os
 
-COATTO_DIR       = "/afs/cern.ch/user/l/lbojorqu/mmtrigstudies/MMTrigEff/src"
-EOS_DATA_DIR     = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+COATTO_DIR       = os.path.dirname(os.path.abspath(__file__))
+CONDOR_DIR       = os.path.join(os.path.dirname(COATTO_DIR), "condor")
+EOS_DATA_DIR     = os.path.join(os.path.dirname(COATTO_DIR), "data")
 EOS_HOST         = "eosatlas.cern.ch"
 EOS_ROOT         = "/eos/atlas/atlasgroupdisk/det-muon/dq2/rucio"
 DEFAULT_CHANNELS = 16
@@ -203,7 +204,7 @@ def main():
         sub_path = os.path.join(COATTO_DIR, f"efficiency_{run}.sub")
         with open(sub_path, "w") as f:
             f.write(f"""\
-executable        = /afs/cern.ch/user/l/lbojorqu/mmtrigstudies/MMTrigEff/condor/run_efficiency.sh
+executable        = {CONDOR_DIR}/run_efficiency.sh
 arguments         = $(run) $(eos_file) $(outfile) 16 -10000 10000 {timeout} {engines}
 output            = {log_dir}/$(ClusterID).$(ProcID).out
 error             = {log_dir}/$(ClusterID).$(ProcID).err
@@ -253,7 +254,7 @@ queue run, eos_file, outfile from {files_txt}
         sub_path = os.path.join(afs_base, f"efficiency_{run}.sub")
         with open(sub_path, "w") as f:
             f.write(f"""\
-executable        = /afs/cern.ch/user/l/lbojorqu/mmtrigstudies/MMTrigEff/condor/run_efficiency.sh
+executable        = {CONDOR_DIR}/run_efficiency.sh
 arguments         = $(run) $(eos_file) $(outfile) {channels} {min_arg} {max_arg} {timeout} {engines} {eta_lo_arg} {eta_hi_arg}
 output            = {log_dir}/$(ClusterID).$(ProcID).out
 error             = {log_dir}/$(ClusterID).$(ProcID).err

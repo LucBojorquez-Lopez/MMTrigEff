@@ -53,7 +53,7 @@ import stage1_rigorous_error as s1
 import toy_mc as tm
 
 COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
 
 N_SECTORS, N_LAYERS, N_VMM = 32, 8, 128
 N_REPLICAS = tm.DEFAULT_N_REPLICAS

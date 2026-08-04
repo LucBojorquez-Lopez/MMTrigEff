@@ -30,7 +30,7 @@ ROOT.gROOT.SetBatch(True)
 import stage1_rigorous_error as s1
 
 COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
 
 N_SECTORS, N_LAYERS, N_VMM, N_ETA_BLOCKS = s1.N_SECTORS, s1.N_LAYERS, s1.N_VMM, s1.N_ETA_BLOCKS
 DEFAULT_N_UNIVERSES = 150

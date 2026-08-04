@@ -16,7 +16,7 @@ import numpy as np
 import toy_efficiency_inputs as ti
 
 COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
 RUNS_TAG     = "517009_516999_516749"
 
 NOISE_PATH    = os.path.join(EOS_DATA_DIR, f"art_noise_multirun_{RUNS_TAG}.root")

@@ -38,7 +38,7 @@ ROOT.gROOT.SetBatch(True)
 ROOT.EnableImplicitMT()   # multi-threaded RDataFrame reads
 
 COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
 
 DEFAULT_RUN = 516999
 N_ETA_BINS  = 28

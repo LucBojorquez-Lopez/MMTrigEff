@@ -17,7 +17,9 @@ import numpy as np
 import ROOT
 ROOT.gROOT.SetBatch(True)
 
-MUONS_PATH = "/eos/user/l/lbojorqu/mmtrigstudies/coatto/diag_vmm_reuse_516999.root"
+COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
+MUONS_PATH = os.path.join(EOS_DATA_DIR, "diag_vmm_reuse_516999.root")
 N_TEST = 5000
 
 

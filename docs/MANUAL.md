@@ -19,25 +19,39 @@ worker nodes:
 voms-proxy-init -voms atlas -out /afs/cern.ch/user/l/lbojorqu/private/x509up -valid 168:00
 ```
 
-**⚠️ The one thing to change if/when you move off this EOS storage**: every
-script in `src/` has a hardcoded `EOS_DATA_DIR =
-"/eos/user/l/lbojorqu/mmtrigstudies/coatto"` constant (deliberately left
-pointing at the original location during this migration, so every
-already-computed output — `real_grids_v2.npz`, merged ROOT files, etc. —
-works immediately with zero data copying). Search for that exact string
-across `src/` when you're ready to point at different storage:
+**This repo's working copy lives on EOS**
+(`/eos/user/l/lbojorqu/mmtrigstudies/MMTrigEff/`), not AFS — code and data
+sit side by side under one directory, cloned there specifically so you can
+`cd` into one place and have everything (including the merged ROOT/npz
+outputs, in `data/`) already present. Every script computes its own
+`COATTO_DIR` from `__file__` and derives `EOS_DATA_DIR`/`CONDOR_DIR` as
+siblings of that (`os.path.join(os.path.dirname(COATTO_DIR), "data")` /
+`"condor"`) — there is no hardcoded absolute path left anywhere in `src/`
+or `condor/`, so the whole repo is relocatable: clone it anywhere and it
+works, no path edits needed. (An older clone of this same repo, without
+`data/`, may still exist on AFS at
+`/afs/cern.ch/user/l/lbojorqu/mmtrigstudies/MMTrigEff/` — that one predates
+this EOS move and is not the one to work from; git-wise the two are just
+independent clones of the same history, nothing syncs between them
+automatically.)
 
-```bash
-grep -rl 'EOS_DATA_DIR.*=.*"/eos/user/l/lbojorqu/mmtrigstudies/coatto"' src/
-```
+`data/` itself is `.gitignore`'d (see the repo's `.gitignore` —
+`*.root`/`*.npz`/`*.sub`/`logs_*/`) — it holds real outputs, not code, so
+it's never meant to be pushed to GitHub (see ONBOARDING.md's note on why:
+GitHub has a hard 100MB-per-file limit and several of these ROOT files
+already exceed it).
 
 ## 1. Repo layout
 
 ```
-MMTrigEff/
+MMTrigEff/                (on EOS: /eos/user/l/lbojorqu/mmtrigstudies/MMTrigEff/)
 ├── src/     all Python + C++ pipeline code, plus small reference data
 │            (lumi_{run}.csv, Condor input file-lists) that scripts
 │            read relative to their own directory
+├── data/    merged ROOT/npz outputs (gitignored) -- real_grids_v2.npz,
+│            per-run efficiency/toy_mc/fake_trigger_rate files, etc.
+│            Not present for a fresh clone -- either copy it from an
+│            existing working copy, or regenerate via docs/COMMANDS.md.
 ├── condor/  run_*.sh wrapper scripts (each one sources the tdaq env and
 │            invokes one script/macro from src/ with positional args) --
 │            .sub submit files themselves are generated at runtime by the
@@ -75,9 +89,10 @@ MMTrigEff/
   `condor_$(ClusterID).log`.
 - **No inline `#` comments on submit-file value lines** — they cause parse
   errors; put comments on their own line.
-- Output/partial files go to EOS; submit files and logs stay on AFS
-  (alongside the code, in `src/`, matching how `make_*_submit.py` writes
-  them).
+- Output/merged files go to `data/`; submit files, per-file partial
+  outputs, and logs stay alongside the code in `src/`/`condor/`, matching
+  how `make_*_submit.py` writes them — everything lives under this one
+  EOS-hosted repo now, no AFS/EOS split to keep track of.
 - **Job splitting only helps when the split-off compute is the
   bottleneck.** The original Q7 error-propagation batches (fit-parameter +
   systematic, §11 of ONBOARDING) are compute-bound (Poisson-binomial over
@@ -111,17 +126,17 @@ python3 src/toy_efficiency_mmfe8_v2.py 516999 --merge --tag lumi20000
 
 # Stage 2
 python3 src/toy_mc.py 516999 \
-    --toy-eff-path /eos/.../toy_efficiency_mmfe8_v2_516999_lumi20000.root \
+    --toy-eff-path data/toy_efficiency_mmfe8_v2_516999_lumi20000.root \
     --out-tag toylumi20000_v2 --n-replicas 20
 condor_submit toy_mc_516999_toylumi20000_v2.sub
 python3 src/toy_mc.py 516999 --merge --out-tag toylumi20000_v2
 
 # Plots
-python3 src/plot_toy_mc.py --file /eos/.../toy_mc_toylumi20000_v2.root --out-dir plots_toy_mc/toylumi20000_v2
+python3 src/plot_toy_mc.py --file data/toy_mc_toylumi20000_v2.root --out-dir plots_toy_mc/toylumi20000_v2
 python3 src/plot_toy_mc_dropoff.py \
-    --input 20000=/eos/.../toy_mc_toylumi20000_v2.root \
-    --input 50000=/eos/.../toy_mc_toylumi50000_v2.root \
-    --input 75000=/eos/.../toy_mc_toylumi75000_v2.root
+    --input 20000=data/toy_mc_toylumi20000_v2.root \
+    --input 50000=data/toy_mc_toylumi50000_v2.root \
+    --input 75000=data/toy_mc_toylumi75000_v2.root
 ```
 
 ### 3.2 Fake-trigger rate
@@ -130,7 +145,7 @@ python3 src/plot_toy_mc_dropoff.py \
 python3 src/fake_trigger_rate.py 516999 --lumis 20000,50000,75000
 condor_submit fake_trigger_rate_516999.sub
 python3 src/fake_trigger_rate.py 516999 --merge
-python3 src/plot_fake_trigger_rate.py --file /eos/.../fake_trigger_rate_516999.root
+python3 src/plot_fake_trigger_rate.py --file data/fake_trigger_rate_516999.root
 ```
 
 ### 3.3 VMM systematic calibration (real-vs-model, held-out runs)

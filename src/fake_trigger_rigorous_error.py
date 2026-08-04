@@ -54,7 +54,7 @@ import toy_efficiency_core as core
 import fake_trigger_rate as ftr
 
 COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
 
 N_VMM     = 128
 N_BC_SLOT = 11

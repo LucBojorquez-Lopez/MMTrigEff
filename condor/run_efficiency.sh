@@ -14,5 +14,5 @@ ETA_HI=${10:-2.7}
 
 source /cvmfs/atlas.cern.ch/repo/sw/tdaq/tdaq/tdaq-12-00-00/installed/setup.sh
 
-MACRO="/afs/cern.ch/user/l/lbojorqu/mmtrigstudies/MMTrigEff/src/accumulate_efficiency.C"
+MACRO="/eos/user/l/lbojorqu/mmtrigstudies/MMTrigEff/src/accumulate_efficiency.C"
 root -l -b -q "${MACRO}(${RUN}, \"${EOS_FILE}\", \"${OUTFILE}\", ${CHANNELS}, ${MIN_BCID}, ${MAX_BCID}, ${TIMEOUT}, ${ENGINES}, ${ETA_LO}, ${ETA_HI})"

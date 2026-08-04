@@ -35,9 +35,17 @@ at detector sector boundaries).
 
 ```
 src/     all pipeline code (Python + C++ ROOT macros)
+data/    merged ROOT/npz outputs (gitignored -- see docs/MANUAL.md)
 condor/  Condor job wrapper scripts
 docs/    onboarding overview, instructions manual, command log
 ```
+
+The working copy of this repo lives on EOS
+(`/eos/user/l/lbojorqu/mmtrigstudies/MMTrigEff/`) specifically so code and
+data (`data/`) can sit side by side — every path in `src/`/`condor/` is
+computed relative to the script's own location, so the repo works from
+any clone location, but `data/` (real outputs, not code) only exists on
+this EOS working copy, not in what's pushed to GitHub.
 
 ## Provenance
 

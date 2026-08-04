@@ -26,7 +26,8 @@ import sys
 import ROOT
 ROOT.gROOT.SetBatch(True)
 
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
 
 
 def main():

@@ -14,8 +14,9 @@ import argparse
 import os
 import sys
 
-COATTO_DIR   = "/afs/cern.ch/user/l/lbojorqu/mmtrigstudies/MMTrigEff/src"
-EOS_DATA_DIR = "/eos/user/l/lbojorqu/mmtrigstudies/coatto"
+COATTO_DIR   = os.path.dirname(os.path.abspath(__file__))
+CONDOR_DIR   = os.path.join(os.path.dirname(COATTO_DIR), "condor")
+EOS_DATA_DIR = os.path.join(os.path.dirname(COATTO_DIR), "data")
 
 
 def generate_submit(run, lumi_lo, lumi_hi, channels, min_relbcid, max_relbcid, timeout, engines, eta_lo, eta_hi):
@@ -50,7 +51,7 @@ def generate_submit(run, lumi_lo, lumi_hi, channels, min_relbcid, max_relbcid, t
     sub_path = os.path.join(COATTO_DIR, f"real_score_{run}.sub")
     with open(sub_path, "w") as f:
         f.write(f"""\
-executable        = /afs/cern.ch/user/l/lbojorqu/mmtrigstudies/MMTrigEff/condor/run_accumulate_real_score.sh
+executable        = {CONDOR_DIR}/run_accumulate_real_score.sh
 arguments         = {run} $(eos_file) $(outfile) {allowed_lb_file} {channels} {min_relbcid} {max_relbcid} {timeout} {engines} {eta_lo} {eta_hi}
 output            = {log_dir}/$(ClusterID).$(ProcID).out
 error             = {log_dir}/$(ClusterID).$(ProcID).err
