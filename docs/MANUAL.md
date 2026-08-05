@@ -19,6 +19,30 @@ worker nodes:
 voms-proxy-init -voms atlas -out /afs/cern.ch/user/l/lbojorqu/private/x509up -valid 168:00
 ```
 
+**Submitting Condor jobs from this EOS-hosted clone needs one extra,
+easy-to-forget step.** CERN's standard batch schedds reject submit files
+that reference `/eos` paths at all (executable, log, output, error) —
+`condor_submit` fails immediately with `"Standard batch schedds cannot
+use /eos paths directly within the submit file."` Load the EosSubmit
+module *in the same shell*, before calling `condor_submit`, every time:
+
+```bash
+module load lxbatch/eossubmit
+condor_submit condor/whatever.sub
+```
+
+This routes you to a schedd that allows it. Two things confirmed by an
+end-to-end test job from this repo (`condor/test_eos.sh` /
+`test_eos.sub`, since removed): the x509 proxy can stay on AFS even
+though everything else is on EOS (it's a credential reference, not a
+transferred job file), and the log file must use only `$(ClusterID)`,
+never `$(ProcID)`, in its filename (the existing convention below
+already does this — output/error can keep both). After the job
+completes there's a brief (a few seconds) EOS metadata-sync lag before
+the transferred-back `.out`/`.err` files are `stat`-able — harmless, but
+don't assume a job failed just because the log files look momentarily
+inaccessible right after `condor_q` shows it's gone.
+
 **This repo's working copy lives on EOS**
 (`/eos/user/l/lbojorqu/mmtrigstudies/MMTrigEff/`), not AFS — code and data
 sit side by side under one directory, cloned there specifically so you can
@@ -78,6 +102,9 @@ MMTrigEff/                (on EOS: /eos/user/l/lbojorqu/mmtrigstudies/MMTrigEff/
 
 ## 2. Condor conventions used throughout this project
 
+- **`module load lxbatch/eossubmit` before every `condor_submit` call**
+  from this repo (see §0) — required because the submit files reference
+  `/eos` paths throughout.
 - TDAQ setup line + `PBEAST_SERVER_HTTPS_PROXY` (see §0) at the top of
   every `run_*.sh` wrapper.
 - `+JobFlavour = "longlunch"` (2 hours) for data-collection/diagnostic
