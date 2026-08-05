@@ -31,7 +31,15 @@ module load lxbatch/eossubmit
 condor_submit condor/whatever.sub
 ```
 
-This routes you to a schedd that allows it. Two things confirmed by an
+This routes you to a schedd that allows it — and note it's a *different*
+schedd than your default one, so `condor_q`/`condor_history` also need
+the module loaded in that same shell to find your job; otherwise they
+silently query your default schedd and look empty even though the job
+is queued/running fine. (The schedd name is in the job's own log file's
+first line, `Job submitted from host: ...alias=<schedd>.cern.ch...` — use
+`condor_q -name <schedd>` as an alternative to reloading the module.)
+
+Two things confirmed by an
 end-to-end test job from this repo (`condor/test_eos.sh` /
 `test_eos.sub`, since removed): the x509 proxy can stay on AFS even
 though everything else is on EOS (it's a credential reference, not a
